@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>DeepAI Code Snippet</title><meta name="title" content="DeepAI Code Snippet"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar System Sizing Calculator</title>
+  <style>
+    :root {
+      --accent: #16a085;
+      --accent-dark: #138d75;
+      --muted: #6b7280;
+    }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f0f4f8;
+      color: #102a43;
+      margin: 0;
+    }
+    header {
+      background: linear-gradient(135deg, var(--accent), #1abc9c);
+      color: #fff;
+      padding: 18px;
+    }
+    .company-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    /* Removed logo section for simplicity */
+    /* .company-logo img {
+      height: 56px;
+    } */
+    .company-details {
+      text-align: right;
+      font-size: 13px;
+      opacity: 0.95;
+    }
+    /* Adjusted to center the title */
+    h1 {
+      margin: 10px 0 0;
+      font-size: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 22px auto;
+      padding: 22px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(16, 42, 67, 0.08);
+    }
+    h2 {
+      color: var(--accent);
+      margin: 6px 0 12px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #d8e3ea;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+    .card-highlight {
+      background: linear-gradient(180deg, #fcfff6, #f8fff2);
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #e6f6df;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    th,
+    td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #eef6f6;
+    }
+    th {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td {
+      background: #fbfdfe;
+    }
+    .summary {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f0fbfa;
+      border: 1px solid #daf3ec;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-print {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-clear {
+      background: #fff;
+      color: #8b1b1b;
+      border: 1px solid #f3c6c6;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .meta-row {
+      display: flex;
+      gap: 10px;
+    }
+    .meta-row > div {
+      flex: 1;
+    }
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .company-info {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+    /* print styles */
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+      body {
+        background: #fff;
+        margin: 0;
+        padding: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        font-size: 11pt;
+      }
+      .btn,
+      .actions,
+      header {
+        display: none;
+      }
+      .container {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        width: 100%;
+      }
+      table {
+        font-size: 10pt;
+      }
+      th,
+      td {
+        padding: 6px;
+        font-size: 10pt;
+      }
+      h1,
+      h2 {
+        font-size: 14pt;
+        margin: 4px 0;
+      }
+      section {
+        margin: 0;
+        padding: 0;
+      }
+      #systemRecommendation {
+        font-size: 10pt;
+      }
+    }
+  </style>
+
+
+<header>
+  <div class="company-info">
+    <!-- Logo section removed -->
+    <div class="company-details">
+      <strong>Dong Solar Kenya</strong><br>
+      Phone: +254113106275 &nbsp;|&nbsp; info@dongsolar.co.ke &nbsp;|&nbsp; www.dongsolar.co.ke
+    </div>
+  </div>
+  <h1>Solar System Sizing Calculator</h1>
+</header>
+
+<main class="container">
+  <!-- Client Information -->
+  <section>
+    <h2>1. Client Information</h2>
+    <label>Client Name <input id="clientName" type="text" placeholder="Customer full name"></label>
+    <label>Phone Number <input id="clientPhone" type="text" placeholder="+254113106275"></label>
+    <label>Email <input id="clientEmail" type="email" placeholder="customer@example.com"></label>
+  </section>
+
+  <!-- System Parameters -->
+  <section>
+    <h2>2. System Parameters</h2>
+    <label>System Efficiency (%) <input id="efficiency" type="number" value="75" min="0" max="100"></label>
+    <label>Peak Sun Hours (hrs/day) <input id="sunHours" type="number" value="4.5" step="0.1" min="0"></label>
+    <div class="meta-row">
+      <div>
+        <label>Battery DoD (%) <input id="dod" type="number" value="90" min="0" max="100"></label>
+      </div>
+      <div>
+        <label>Inverter Efficiency (%) <input id="invEff" type="number" value="90" min="0" max="100"></label>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- Appliance & Summary -->
+    <section>
+      <h2>3. Appliance Load</h2>
+      <div class="card-highlight">
+        <table aria-label="Appliance table">
+          <thead>
+            <tr>
+              <th>Appliance</th>
+              <th>Power (W)</th>
+              <th>Hours/Day</th>
+              <th>Qty</th>
+              <th>Daily (Wh)</th>
+            </tr>
+          </thead>
+          <tbody id="applianceTable">
+            <tr data-key="lights">
+              <td>Lights</td>
+              <td><input class="power" data-key="lights" type="number" value="10" min="0"></td>
+              <td><input class="hours" data-key="lights" type="number" value="5" min="0"></td>
+              <td><input class="qty" data-key="lights" type="number" value="7" min="0"></td>
+              <td class="consumption">0</td>
+            </tr>
+            <tr data-key="tv">
+              <td>TV</td>
+              <td><input class="power" data-key="tv" type="number" value="120" min="0"></td>
+              <td><input class="hours" data-key="tv" type="number" value="4" min="0"></td>
+              <td><input class="qty" data-key="tv" type="number" value="1" min="0"></td>
+              <td class="consumption">0</td>
+            </tr>
+            <tr data-key="fridge">
+              <td>Fridge</td>
+              <td><input class="power" data-key="fridge" type="number" value="40" min="0"></td>
+              <td><input class="hours" data-key="fridge" type="number" value="24" min="0"></td>
+              <td><input class="qty" data-key="fridge" type="number" value="1" min="0"></td>
+              <td class="consumption">0</td>
+            </tr>
+            <tr data-key="laptop">
+              <td>Laptop</td>
+              <td><input class="power" data-key="laptop" type="number" value="60" min="0"></td>
+              <td><input class="hours" data-key="laptop" type="number" value="6" min="0"></td>
+              <td><input class="qty" data-key="laptop" type="number" value="1" min="0"></td>
+              <td class="consumption">0</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="summary" id="summaryCard">
+          <div style="display:flex; justify-content: space-between; align-items:center; gap:12px">
+            <div>
+              <div class="small">Total Daily Consumption</div>
+              <div style="font-weight:800; font-size:18px" id="totalConsumption">0 Wh</div>
+            </div>
+            <div>
+              <div class="small">Recommended PV (with margin)</div>
+              <div style="font-weight:800; font-size:18px" id="pvSize">0 W</div>
+            </div>
+            <div>
+              <div class="small">Recommended Battery (usable)</div>
+              <div style="font-weight:800; font-size:18px" id="batterySize">0 Wh</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Recommendations and buttons -->
+  <div style="margin-top:18px;">
+    <h2>4. Recommendation</h2>
+    <div class="recommendation">
+      <label>Notes / Recommendation</label>
+      <textarea id="systemRecommendation"></textarea>
+      <div class="small" style="margin-top:8px">(This field is editable. Your edits will be preserved.)</div>
+    </div>
+    <div class="actions" style="margin-top:18px;">
+      <button id="btnClear" type="button" class="btn btn-clear">🗑️ Clear Data</button>
+      <button id="btnPrint" type="button" class="btn btn-print">🖨️ Print Report</button>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Function to calculate and update results
+  function calculate() {
+    // Get inputs
+    const efficiency = parseFloat(document.getElementById('efficiency').value) || 0;
+    const sunHours = parseFloat(document.getElementById('sunHours').value) || 0;
+    const dodPercent = parseFloat(document.getElementById('dod').value) || 0;
+    const invEffPercent = parseFloat(document.getElementById('invEff').value) || 0;
+
+    // Appliance data
+    const applianceRows = document.querySelectorAll('#applianceTable tr');
+    let totalWh = 0;
+
+    applianceRows.forEach(row => {
+      const key = row.getAttribute('data-key');
+      const power = parseFloat(row.querySelector('.power').value) || 0;
+      const hours = parseFloat(row.querySelector('.hours').value) || 0;
+      const qty = parseInt(row.querySelector('.qty').value) || 0;
+      const dailyWh = power * hours * qty;
+      totalWh += dailyWh;
+      // Update individual appliance consumption display
+      row.querySelector('.consumption').textContent = `${dailyWh.toFixed(0)} Wh`;
+    });
+
+    // Update total consumption display
+    document.getElementById('totalConsumption').textContent = `${totalWh.toFixed(0)} Wh`;
+
+    // Calculate PV size
+    const systemEfficiency = efficiency / 100;
+    const pvSize = totalWh / (sunHours * systemEfficiency);
+    document.getElementById('pvSize').textContent = `${Math.ceil(pvSize)} W`;
+
+    // Calculate battery size considering DoD
+    const dod = dodPercent / 100;
+    const batteryCapacity = totalWh / dod;
+    document.getElementById('batterySize').textContent = `${Math.ceil(batteryCapacity)} Wh`;
+  }
+
+  // Attach input event listeners for real-time calculation
+  document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', calculate);
+  });
+
+  // Clear button resets all input fields
+  document.getElementById('btnClear').addEventListener('click', () => {
+    document.querySelectorAll('input').forEach(input => {
+      if (input.type === 'number') {
+        input.value = '';
+      } else {
+        input.value = '';
+      }
+    });
+    document.getElementById('systemRecommendation').value = '';
+    calculate();
+  });
+
+  // Print button
+  document.getElementById('btnPrint').addEventListener('click', () => {
+    window.print();
+  });
+
+  // Initial calculation on page load
+  window.onload = () => {
+    calculate();
+  };
+</script>
+
+<script src="./script.js"></script></body></html>
